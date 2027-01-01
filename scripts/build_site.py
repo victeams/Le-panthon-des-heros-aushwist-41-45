@@ -394,6 +394,7 @@ main{max-width:1180px;margin:0 auto;padding:34px 22px 64px}.collections{display:
 
 HOME_EXTRA_CSS = """
 .home-hero{position:relative;min-height:560px;background:linear-gradient(180deg,rgba(5,7,10,.86) 0%,rgba(5,7,10,.7) 45%,rgba(11,13,16,.96) 100%),url("https://upload.wikimedia.org/wikipedia/commons/e/ed/Gate_of_Auschwitz_II%2C_28_November_2007_%283%29.jpg") center 52%/cover no-repeat;box-shadow:inset 0 -70px 90px #0b0d10}.home-hero .intro{color:#d5d9df;text-shadow:0 2px 10px #000}.content-notice{max-width:760px;margin:14px auto 0;padding:8px 12px;border:1px solid #ffffff24;border-radius:8px;background:#05070ac9;color:#d7dbe1;font-size:.76rem;line-height:1.45}.free-notice{display:flex;max-width:920px;align-items:center;justify-content:center;gap:15px;margin:19px auto 0;padding:14px 16px;border:1px solid #8b744970;border-radius:12px;background:#080a0cdb;color:#dce0e5;font-size:.9rem}.free-notice strong{display:block;color:#f4f1e8}.free-notice span{display:block}.free-notice .button{flex:0 0 auto;background:#d4ad6220}.hero-credit{display:inline-block;margin-top:15px;color:#aeb4bc;font-size:.68rem;text-decoration:none}.hero-credit:hover{color:var(--gold);text-decoration:underline}.sister-site{display:flex;max-width:920px;align-items:center;justify-content:space-between;gap:18px;margin:16px auto 0;padding:15px 18px;border:1px solid #5d5039;border-left:4px solid var(--gold);border-radius:12px;background:#11151ae8;text-align:left}.sister-site p{margin:0;color:#dce0e5}.sister-site strong{display:block;color:var(--text)}.sister-site .button{flex:0 0 auto;text-align:center}.search-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:10px}.search-filters select,.search-filters button{min-height:46px;padding:10px 14px;border:1px solid #414b58;border-radius:10px;background:#101419;color:var(--text);font-size:.95rem}.search-filters button{cursor:pointer;color:var(--gold);font-weight:700}.daily{margin:0 0 32px;padding:24px;border:1px solid #5d5039;border-radius:15px;background:linear-gradient(135deg,#211d17,#15191f)}.daily h2{margin:0 0 6px;text-align:center;font:1.7rem/1.2 Georgia,serif}.daily>p{margin:0;text-align:center;color:var(--muted)}.daily .grid{grid-template-columns:minmax(270px,360px);justify-content:center}.contribute{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:22px 25px;border:1px solid #5d5039;border-left:5px solid var(--gold);border-radius:14px;background:#15191f}.contribute h2{margin:0 0 5px;font:1.45rem/1.2 Georgia,serif}.contribute p{margin:0;color:var(--muted)}
+.home-video{margin:0 0 32px;padding:24px;border:1px solid #5d5039;border-radius:15px;background:linear-gradient(135deg,#211d17,#15191f)}.home-video h2{margin:0 0 8px;text-align:center;font:1.7rem/1.2 Georgia,serif}.home-video p{max-width:820px;margin:0 auto 16px;text-align:center;color:var(--muted)}.home-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#05070a}.home-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.home-video-credit{margin:12px 0 0!important;font-size:.8rem}.home-video-credit a{color:var(--gold)}
 @media(max-width:680px){.search-filters{grid-template-columns:1fr}.contribute{align-items:stretch;flex-direction:column}.contribute .button{text-align:center}.free-notice,.sister-site{align-items:stretch;flex-direction:column}.free-notice .button,.sister-site .button{text-align:center}}
 """.strip()
 
@@ -664,6 +665,21 @@ def home_page(
       <h2 id="daily-title">Un visage, une histoire, chaque jour</h2>
       <p>Chaque jour, redécouvrez un parcours individuel afin que son nom ne soit jamais oublié.</p>
       <div class="grid" id="daily-grid"></div>
+    </section>
+    <section class="home-video" aria-labelledby="home-video-title">
+      <h2 id="home-video-title">Dachau : images d’archives de la libération</h2>
+      <p>Un document vidéo consacré aux images historiques du camp de concentration de Dachau. Ces archives témoignent de la réalité des camps et de leur libération.</p>
+      <div class="home-video-frame">
+        <iframe
+          src="https://player.vimeo.com/video/1259131558"
+          title="World at War – Inside Dachau : images d’archives"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="home-video-credit">Vidéo hébergée sur <a href="https://vimeo.com/1259131558" target="_blank" rel="noopener noreferrer">Vimeo</a>. Lecture sans quitter le mémorial.</p>
     </section>
     <section class="collections" aria-label="Collections">
       <article class="collection"><a class="collection-visual" href="femmes.html" aria-label="Découvrir les femmes du convoi des 31000"><img src="portraits/denise_moret_31820.jpg" alt="Planche d’immatriculation de Denise Moret, matricule 31820" loading="lazy"></a><div class="collection-body"><h2>Femmes du convoi des 31000</h2><p>{len(women)} biographies actuellement accessibles.</p><a class="collection-credit" href="denise_moret_31820.html">Denise Moret, matricule 31820</a><br><a class="button" href="femmes.html">Découvrir les femmes</a><br><a class="button" href="femmes-deportees-france.html">Autres femmes déportées</a></div></article>
