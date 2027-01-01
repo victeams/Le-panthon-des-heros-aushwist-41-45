@@ -168,8 +168,52 @@ def ensure_head_tags(path: Path) -> bool:
             f'<meta property="og:image" content="{PROFILE_LOGO_URL}">',
             '<meta property="og:image:alt" content="Mémoire des Déportés 1939-1945">',
         ])
-    is_profile = path.name not in NON_PROFILE and not path.name.startswith("google")
-    if is_profile and not re.search(r'<script\s+[^>]*type=["\']application/ld\+json["\']', text, flags=re.I):
+    # Les pages de personnes (matricule dans le nom du fichier, ou portrait
+    # individuel dans le répertoire des portraits d'enfants) sont des ProfilePage.
+    # Les pages thématiques, régionales et les index restent de simples WebPage.
+    is_person_profile = (
+        path.name not in NON_PROFILE
+        and not path.name.startswith("google")
+        and (
+            re.search(r"(?:-|_)\d{5}\.html$", path.name, flags=re.I)
+            or (path.parent.name == "portraits" and "enfants" in path.parts)
+        )
+    )
+    schema_match = re.search(
+        r'<script\s+[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        text,
+        flags=re.I | re.S,
+    )
+    if schema_match:
+        try:
+            schema = json.loads(schema_match.group(1))
+        except (json.JSONDecodeError, TypeError):
+            schema = None
+        if isinstance(schema, dict) and schema.get("@type") == "ProfilePage":
+            if is_person_profile:
+                heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, flags=re.I | re.S)
+                person_name = (
+                    html.unescape(re.sub(r"<[^>]+>", "", heading.group(1))).strip()
+                    if heading else ""
+                )
+                if not person_name:
+                    person_name = re.sub(r"\s*[|·]\s*(?:Mémoire des Déportés|Enfants déportés.*)$", "", str(schema.get("name", ""))).strip()
+                schema["mainEntity"] = {"@type": "Person", "name": person_name}
+            else:
+                schema["@type"] = "WebPage"
+                schema.pop("mainEntity", None)
+            replacement_script = (
+                '<script type="application/ld+json">'
+                + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
+                + '</script>'
+            )
+            text = text[:schema_match.start()] + replacement_script + text[schema_match.end():]
+    elif is_person_profile:
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, flags=re.I | re.S)
+        person_name = (
+            html.unescape(re.sub(r"<[^>]+>", "", heading.group(1))).strip()
+            if heading else title.removesuffix(" | Mémoire des Déportés").strip()
+        )
         schema = {
             "@context": "https://schema.org",
             "@type": "ProfilePage",
@@ -178,6 +222,7 @@ def ensure_head_tags(path: Path) -> bool:
             "url": url,
             "inLanguage": "fr-FR",
             "isPartOf": {"@type": "WebSite", "name": "Mémoire des Déportés", "url": BASE},
+            "mainEntity": {"@type": "Person", "name": person_name},
         }
         inserts.append(
             '<script type="application/ld+json">'
