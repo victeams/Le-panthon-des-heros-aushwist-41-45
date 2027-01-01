@@ -676,7 +676,9 @@ def home_page(
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-          allowfullscreen>
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen>
         </iframe>
       </div>
       <p class="home-video-credit">Vidéo hébergée sur <a href="https://vimeo.com/1259131558" target="_blank" rel="noopener noreferrer">Vimeo</a>. Lecture sans quitter le mémorial.</p>
