@@ -360,6 +360,7 @@ def database_page(base_url: str, record_count: int, category_count: int) -> str:
             "inLanguage": "fr",
             "version": "2026-08-22",
             "isAccessibleForFree": True,
+            "license": f"{canonical.rsplit('/', 1)[0]}/conditions-reutilisation.html",
         },
         ensure_ascii=False,
         separators=(",", ":"),
