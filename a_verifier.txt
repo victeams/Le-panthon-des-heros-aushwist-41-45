@@ -2,7 +2,7 @@ RAPPORT AUTOMATIQUE DU CLASSEMENT
 ================================
 Femmes 31000 : 225
 Hommes 45000 : 905
-À vérifier : 105
+À vérifier : 106
 
 IMAGE MANQUANTE — 31-836-31000.html
 IMAGE MANQUANTE — 31-843-31000.html
@@ -18,6 +18,7 @@ IMAGE MANQUANTE — berthe_sabourault_nee_fays_31683.html
 IMAGE MANQUANTE — camille_champion_31656.html
 NON CLASSÉ — carte-camps.html — aucun matricule 31xxx, 45xxx ou 46xxx reconnu
 NON CLASSÉ — carte-parcours.html — aucun matricule 31xxx, 45xxx ou 46xxx reconnu
+NON CLASSÉ — conditions-reutilisation.html — aucun matricule 31xxx, 45xxx ou 46xxx reconnu
 NON CLASSÉ — contact.html — aucun matricule 31xxx, 45xxx ou 46xxx reconnu
 IMAGE MANQUANTE — delphine_presset_nee_jallat_31638.html
 IMAGE MANQUANTE — elisabeth_dupeyron_nee_dufour_31731.html
